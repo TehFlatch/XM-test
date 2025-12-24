@@ -1,0 +1,20 @@
+<mat-card class="photo-card" (click)="onPhotoClick()">
+  <div class="image-container">
+    <app-skeleton *ngIf="!imageLoaded && !imageError" class="skeleton-fill"></app-skeleton>
+    
+    <img 
+      [src]="photo.thumbnailUrl" 
+      [alt]="'Photo ' + photo.id"
+      (load)="onImageLoad()"
+      (error)="onImageError()"
+      [class.loaded]="imageLoaded"
+      class="photo-image"
+    />
+    
+    <div class="error-placeholder" *ngIf="imageError">
+      <mat-icon>broken_image</mat-icon>
+      <span>Failed to load</span>
+    </div>
+  </div>
+</mat-card>
+

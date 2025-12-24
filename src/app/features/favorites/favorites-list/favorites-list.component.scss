@@ -1,0 +1,44 @@
+@import '../../../shared/styles/mixins';
+
+.favorites-container {
+  @include page-container;
+}
+
+.favorites-header {
+  @include page-header;
+}
+
+.favorites-grid {
+  @include responsive-grid;
+}
+
+.empty-state {
+  @include error-state;
+
+  .empty-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #666;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #999;
+    margin: 0 0 24px;
+    max-width: 400px;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

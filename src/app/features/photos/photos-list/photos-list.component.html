@@ -1,0 +1,19 @@
+<div class="photos-container" appInfiniteScroll (scrolled)="onScrolled()">
+  <div class="photos-header">
+    <h1>Photo Stream</h1>
+    <p class="subtitle">Click any photo to add it to your favorites</p>
+  </div>
+
+  <div class="photos-grid">
+    <app-photo-card 
+      *ngFor="let photo of photoService.photos$ | async; trackBy: trackByPhotoId"
+      [photo]="photo"
+      (photoClick)="onPhotoClick($event)">
+    </app-photo-card>
+
+    <ng-container *ngIf="isLoading">
+      <app-skeleton *ngFor="let item of totalSkeletons" class="skeleton-square" borderRadius="4px"></app-skeleton>
+    </ng-container>
+  </div>
+</div>
+

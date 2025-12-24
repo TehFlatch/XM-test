@@ -1,0 +1,46 @@
+<div class="photo-detail-container" *ngIf="photo">
+  <div class="back-button-top">
+    <button 
+      mat-raised-button 
+      (click)="goBack()"
+      class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Favorites
+    </button>
+  </div>
+
+  <div class="photo-detail-content">
+    <div class="image-wrapper">
+      <app-skeleton *ngIf="!imageLoaded" [width]="800" [height]="800"></app-skeleton>
+      
+      <img 
+        [src]="getDetailImageUrl()" 
+        [alt]="'Photo ' + photo.id"
+        (load)="onImageLoad()"
+        [class.loaded]="imageLoaded"
+        class="detail-image"
+      />
+    </div>
+
+    <div class="action-buttons">
+      <button 
+        mat-raised-button 
+        color="warn"
+        (click)="removeFromFavorites()"
+        class="remove-button">
+        <mat-icon>delete</mat-icon>
+        Remove from favorites
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="photo-not-found" *ngIf="!photo">
+  <mat-icon class="error-icon">image_not_supported</mat-icon>
+  <h2>Photo not found</h2>
+  <p>This photo may have been removed from your favorites</p>
+  <button mat-raised-button color="primary" routerLink="/favorites">
+    Back to Favorites
+  </button>
+</div>
+

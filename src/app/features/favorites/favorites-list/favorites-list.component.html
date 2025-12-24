@@ -1,0 +1,29 @@
+<div class="favorites-container">
+  <ng-container *ngIf="sortedFavorites$ | async as favorites">
+    <div class="favorites-header">
+      <h1>My Favorites</h1>
+      <p class="subtitle" *ngIf="favorites.length > 0">
+        {{ favorites.length }} {{ favorites.length === 1 ? 'photo' : 'photos' }} saved
+      </p>
+    </div>
+
+    <div class="favorites-grid" *ngIf="favorites.length > 0">
+      <app-photo-card 
+        *ngFor="let photo of favorites; trackBy: trackByPhotoId"
+        [photo]="photo"
+        (photoClick)="onPhotoClick($event)">
+      </app-photo-card>
+    </div>
+
+    <div class="empty-state" *ngIf="favorites.length === 0">
+      <mat-icon class="empty-icon">favorite_border</mat-icon>
+      <h2>No favorites yet</h2>
+      <p>Click on any photo in the Photos stream to add it to your favorites</p>
+      <button mat-raised-button color="primary" routerLink="/">
+        <mat-icon>photo_library</mat-icon>
+        Browse Photos
+      </button>
+    </div>
+  </ng-container>
+</div>
+

@@ -1,0 +1,24 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <div class="header-container">
+    <div class="nav-buttons">
+      <button 
+        mat-raised-button 
+        [class.active]="isActive('/')"
+        (click)="navigateTo('/')"
+        class="nav-button">
+        <mat-icon>collections</mat-icon>
+        Photos
+      </button>
+      
+      <button 
+        mat-raised-button 
+        [class.active]="isActive('/favorites')"
+        (click)="navigateTo('/favorites')"
+        class="nav-button">
+        <mat-icon>favorite</mat-icon>
+        Favorites
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+

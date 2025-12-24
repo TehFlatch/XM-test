@@ -1,0 +1,86 @@
+@import '../../../shared/styles/mixins';
+
+.photo-detail-container {
+  @include page-container;
+  max-width: 1200px;
+}
+
+.back-button-top {
+  margin-bottom: 24px;
+
+  .back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.photo-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 800px;
+  height: 800px;
+  margin: 0 auto;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+
+  .detail-image {
+    position: absolute;
+    inset: 0;
+    width: 800px;
+    height: 800px;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    &.loaded {
+      opacity: 1;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+
+  .remove-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+  }
+}
+
+.photo-not-found {
+  @include error-state;
+
+  .error-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #666;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: #999;
+    margin: 0 0 24px;
+  }
+}
+
